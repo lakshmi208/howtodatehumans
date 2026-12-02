@@ -356,18 +356,7 @@ function WebinarPage() {
           </section>
 
           <section className="py-16">
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="rounded-xl border border-border bg-card/70 p-6">
-                <h2 className="font-display text-[22px] font-semibold text-primary">What we'll cover</h2>
-                <ul className="mt-5 space-y-3">
-                  {isList.map((item) => (
-                    <li key={item} className="flex gap-3">
-                      <span aria-hidden="true" className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div>
               <div className="rounded-xl border border-border bg-card/40 p-6">
                 <h2 className="font-display text-[22px] font-semibold text-primary">What this is not</h2>
                 <ul className="mt-5 space-y-3">
