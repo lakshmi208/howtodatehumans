@@ -17,10 +17,10 @@ import iftfLogo from "@/assets/logos/iftf-official.webp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Gen X Dating Essentials — Saturday, November 14, 10am–12pm CT" },
-      { name: "description", content: "The mechanics changed the advice stayed the same: Dating insights for who you are now and what it takes to connect today. $85, capped at 25 seats." },
-      { property: "og:title", content: "Gen X Dating Essentials" },
-      { property: "og:description", content: "The mechanics changed the advice stayed the same: Dating insights for who you are now and what it takes to connect today. $85, capped at 25 seats." },
+      { title: "Gen X Dating Essentials for Women Who Didn't Marry — Wednesday, December 9, 6–8pm CT" },
+      { name: "description", content: "A special edition of Gen X Dating Essentials for women who didn't marry. Midlife dating has a script. You're not in it. $85, capped at 25 seats." },
+      { property: "og:title", content: "Gen X Dating Essentials: for women who didn't marry" },
+      { property: "og:description", content: "A special edition of Gen X Dating Essentials for women who didn't marry. Midlife dating has a script. You're not in it. $85, capped at 25 seats." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://howtodatehumans.com/essentials" },
       // The thumbnail shown when this page is shared (LinkedIn, texts, etc.).
@@ -40,12 +40,14 @@ export const Route = createFileRoute("/")({
 // Between sessions: "Monthly · November dates coming soon" / "November dates soon",
 // label "GET THE NEXT DATE", link https://how-to-date-humans.kit.com/a56234b8a6 (Kit signup).
 // \u00a0 / \u2060 keep "10am–12pm CT" from splitting across lines on phones.
-const EVENT_WHEN = "Saturday, November 14 · 10am\u2060–\u206012pm\u00a0CT";
-const EVENT_WHEN_SHORT = "Nov 14 · 10am–12pm CT";
+const EVENT_WHEN = "Wednesday, December 9 · 6\u2060–\u20608pm\u00a0CT";
+const EVENT_WHEN_SHORT = "Dec 9 · 6–8pm CT";
 const SEAT_LABEL = "RESERVE YOUR SPOT";
 // Gen X Dating Insights newsletter (Kit) — for people not ready to book a session.
 const NEWSLETTER_LINK = "https://how-to-date-humans.kit.com/309ebcb8ed";
-const SEAT_LINK = "https://calendly.com/lakshmi-howtodatehumans/dating-essentials-for-gen-x-clone";
+const SEAT_LINK = "https://calendly.com/lakshmi-howtodatehumans/gen-x-dating-essentials-november-14-2026-clone";
+// December special edition: just for Gen X women who didn't marry. Copy borrows from /coaching/women.
+// To go back to the all–Gen X version, see this file in git before the Dec 9 edition.
 
 const stages = [
   { title: "standard", sub: "20s / 30s", mid: false },
@@ -53,22 +55,48 @@ const stages = [
   { title: "golden", sub: "65+", mid: false },
 ];
 
+// Second, more specific level under Gen X: relationship history.
+const histories = [
+  { title: "divorced", mid: false },
+  { title: "didn't marry", mid: true },
+  { title: "widowed", mid: false },
+];
+
 const rightForYou = [
-  "you're between 45-62 single and dating or thinking about it",
-  "mass market/generic dating advice doesn't resonate with you",
-  "you would like to prioritize love and connection",
-  "you're not trying to get into a committed relationship in three months or less",
-  "you are willing to understand dating vs. simply getting tips and tricks",
+  "you're a Gen X woman, roughly 45–62, who didn't marry (so far)",
+  "you're not racing to the altar, and you're definitely not looking for a shuffleboard partner either",
+  "your bar is high, not out of difficulty but out of respect for what love actually is",
+  "you prioritized love and connection over getting married",
+  "you are independent and content with your life as a single person but are still open to the possibility of a relationship",
+  "you call bullshit when people think marriage is a credential or proof of finding love — you know better",
+  "your tendency is to connect rather than control",
+  "you have a wide and broad definition of what a relationship might look like at this point in life",
+];
+
+// "Midlife dating has a script. You're not in it." — from /coaching/women
+const scriptCovered = [
+  "Dating after divorce",
+  "Introducing the kids",
+  "Handling the ex",
+  "\u201cGetting back out there\u201d",
+];
+const scriptNobody = [
+  "How didn't marry can be compelling",
+  "High standards as integrity",
+  "What's going on for men right now",
+  "The real speed of getting to know someone",
 ];
 
 const isList = [
-  "Layered context — the culture of modern dating, and how to understand and thrive on your terms as a Gen Xer today",
+  "Answer \u201cwhy didn't you marry?\u201d with magnetism",
+  "Understand what's actually going on for midlife men",
+  "Stand out as the different story in the room",
 ];
 
 const isNotList = [
-  "Simple cheers to “get back out there” or “give people a chance”",
-  "Generic dating advice with a midlife twist",
-  "A rundown of dating dos and don'ts",
+  "Advice built for the married, divorced, kids path",
+  "\u201cBe pickier. Know your worth. Filter harder.\u201d",
+  "Simple cheers to \u201cget back out there\u201d",
 ];
 
 
@@ -99,25 +127,25 @@ const format = [
 ];
 
 const offerings = [
-  { title: "Jumpstart for Men", label: "a six-session reset for recently divorced men" },
-  { title: "Didn't Marry Gen X Women", label: "a customized coaching program for women who didn't marry" },
+  { title: "Didn't Marry Gen X Women", label: "twelve sessions, one arc, shaped around you. A customized coaching program for women who didn't marry" },
   { title: "1:1 Coaching", label: "for Gen Xers of all relationship histories" },
 ];
 
 const faq = [
-  ["Will I be on camera?", "Cameras will be off with the option of being pulled up during the Q&A."],
-  ["Will I have to talk or share anything?", "No. Attend in silence. Chat questions can be anonymous."],
+  ["Will I be on camera?", "We'll ask everyone to turn their cameras on at the beginning, and again at the end during the Q&A discussion. During the talk itself, you're welcome to keep your camera off."],
+  ["Will I have to talk or share anything?", "No. You don't have to speak, and chat questions can be anonymous."],
   ["What if I can't make it live?", "You must attend live to get a copy of the recording."],
   ["Recording terms", "Your seat includes a personal recording of the session. It stays personal — please don't share, post, or redistribute it, or any session materials."],
-  ["Is this for men or for women?", "Both, deliberately."],
+  ["Is this for men or for women?", "This one is just for Gen X women who didn't marry, deliberately. Sessions for all Gen Xers resume after."],
+  ["I was engaged, or in a long relationship. Is this for me?", "Yes. If you didn't marry, this session was built for you."],
 ];
 
 function NewsletterLink({ className = "" }: { className?: string }) {
   return (
     <p className={`text-[14px] text-muted-foreground ${className}`}>
-      Not ready for a session?{" "}
+      Hear about future sessions and get insights by{" "}
       <a href={NEWSLETTER_LINK} target="_blank" rel="noreferrer" className="font-semibold text-primary underline-offset-4 hover:underline">
-        Get Gen X Dating Insights, the newsletter →
+        signing up for our newsletter →
       </a>
     </p>
   );
@@ -206,13 +234,14 @@ function WebinarPage() {
           <section className="reveal py-16">
             <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-card/70 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-primary">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
-              Live webinar
+              Live webinar · Special edition
             </span>
             <h1 className="mt-6 font-display text-[46px] font-bold leading-[1.05] tracking-[-0.01em] text-primary sm:text-[60px]">
               Gen X Dating Essentials
+              <span className="mt-2 block text-[30px] font-semibold italic leading-tight sm:text-[38px]">for women who didn't marry</span>
             </h1>
-            <p className="mt-5 max-w-[34ch] font-sans text-[20px] leading-snug text-foreground/85 sm:text-[24px]">
-              The mechanics changed the advice stayed the same: Dating insights for who you are now and what it takes to connect today...
+            <p className="mt-5 max-w-[36ch] font-sans text-[20px] leading-snug text-foreground/85 sm:text-[24px]">
+              Ok, you're a Gen X woman who didn't marry. Guess what? Now might actually be the best time for you to date.
             </p>
 
             <div className="mt-9 glass-card rounded-xl p-6 sm:p-7">
@@ -244,6 +273,23 @@ function WebinarPage() {
                 </li>
               ))}
             </ul>
+            <span aria-hidden="true" className="mx-auto mt-3 block h-8 w-px bg-primary/60" />
+            <ul className="mt-3 grid grid-cols-3 gap-3" aria-label="Within Gen X: divorced, didn't marry, widowed. This session is for didn't marry.">
+              {histories.map((h) => (
+                <li
+                  key={h.title}
+                  className={
+                    h.mid
+                      ? "rounded-xl bg-primary px-2 py-5 text-center soft-shadow sm:py-6"
+                      : "rounded-xl border border-border bg-card/70 px-2 py-4 text-center"
+                  }
+                >
+                  <span className={`block font-display text-[15px] font-semibold sm:text-[17px] ${h.mid ? "text-cream-text" : ""}`}>
+                    {h.title}
+                  </span>
+                </li>
+              ))}
+            </ul>
             <p className="mt-5 text-center font-display text-[18px] font-semibold italic text-foreground sm:text-[20px]">
               Old enough to remember, young enough to shape what's next
             </p>
@@ -259,9 +305,32 @@ function WebinarPage() {
           </figure>
 
           <section className="py-16">
-            <p className="mb-12 max-w-[56ch] text-[19px] leading-relaxed">
-              Most of the people I talk to have already heard the advice. A lot of it they even agree with. What's off is how dating actually feels for them right now, and they've gotten pretty good at spotting advice that wasn't written with their life in mind.
-            </p>
+            <Eyebrow>why a special edition</Eyebrow>
+            <h2 className="max-w-[22ch] font-display text-[32px] font-semibold leading-tight text-primary sm:text-[38px]">
+              Midlife dating has a script. You're not in it.
+            </h2>
+            <div className="mt-6 max-w-[58ch] space-y-4 text-[18px] leading-relaxed">
+              <p>Most midlife dating content assumes one path: married, divorced, kids. If you didn't marry, you've been getting advice built for someone else's life.</p>
+              <p>This group gets overlooked, and it's actually one of the groups that can thrive in midlife dating. So this month's session is just for you.</p>
+            </div>
+            <div className="mt-8 mb-14 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-card/40 p-6">
+                <p className="font-display text-[19px] italic text-muted-foreground">What gets covered</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {scriptCovered.map((item) => (
+                    <li key={item} className="rounded-full bg-muted px-3.5 py-1.5 text-[14px] text-muted-foreground">{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-xl border border-primary/40 bg-card/80 p-6">
+                <p className="font-display text-[19px] italic text-primary">What nobody covers</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {scriptNobody.map((item) => (
+                    <li key={item} className="rounded-full border border-primary/50 px-3.5 py-1.5 text-[14px] text-foreground">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
             <div className="grid items-start gap-10 sm:grid-cols-[1fr_1fr]">
               <div>
                 <h2 className="font-display text-[28px] font-semibold leading-tight text-primary">
@@ -279,19 +348,28 @@ function WebinarPage() {
               <figure className="m-0 glass-card rounded-xl p-6">
                 <img src={lakshmiPhoto} alt="Lakshmi speaking onstage in a green dress" className="h-64 w-full rounded-lg object-cover object-[center_32%]" />
                 <blockquote className="mt-6 font-display text-[19px] italic leading-snug">
-                  “People are shocked when I don't talk to them about spotting flags, headshots, or how awful the opposite gender is. We talk about what actually happened to dating — and how to become the human antidote to it.”
+                  “I built this because I am you. I understand it from the inside.”
                 </blockquote>
                 <figcaption className="mt-4 text-[13px] uppercase tracking-[0.1em] text-muted-foreground">— Lakshmi</figcaption>
               </figure>
             </div>
           </section>
 
-          <hr className="border-t border-border" />
+          <section className="-mx-6 bg-foreground px-6 py-14 text-background sm:mx-0 sm:rounded-2xl sm:px-10">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-background/70">why now</p>
+            <h2 className="max-w-[24ch] font-display text-[30px] font-semibold leading-tight sm:text-[36px]">
+              Just as everyone else is opting in, you're opting out.
+            </h2>
+            <div className="mt-6 max-w-[58ch] space-y-4 text-[17px] leading-relaxed text-background/85">
+              <p>Men are re-entering midlife dating in a steady stream, and yet the very women who mirror what so many of them are actually looking for are quietly throwing in the towel. I mean, I get it. But that math disturbed me.</p>
+              <p className="font-display text-[22px] italic leading-snug text-background">You never let pressure make the choice for you. That's why this is your moment.</p>
+            </div>
+          </section>
 
           <section className="py-16">
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="rounded-xl border border-border bg-card/70 p-6">
-                <h2 className="font-display text-[22px] font-semibold text-primary">What this is</h2>
+                <h2 className="font-display text-[22px] font-semibold text-primary">What we'll cover</h2>
                 <ul className="mt-5 space-y-3">
                   {isList.map((item) => (
                     <li key={item} className="flex gap-3">
@@ -319,7 +397,7 @@ function WebinarPage() {
             <div className="rounded-xl border border-border bg-card/60 p-7 text-center">
               <h2 className="font-display text-[26px] font-semibold text-primary">One more time: who is this for?</h2>
               <p className="mx-auto mt-4 max-w-[52ch] text-[17px]">
-                Gen Xers who want to escape generic dating advice so they can date for who they are now and what it takes to connect today. This session sets the foundation that many skip.
+                Gen X women who didn't marry and want to date for who they are now and what it takes to connect today. Dating now isn't about checking a box. It's about a true experience of the heart, and you were built for that.
               </p>
             </div>
           </section>
@@ -392,9 +470,9 @@ function WebinarPage() {
             </ul>
 
             <p className="mt-12 text-[17px]">
-              Stay on for the last 30 minutes and learn more about two niche offerings, plus general coaching:
+              Stay on for the last 30 minutes and learn more about the coaching program built for women who didn't marry, plus general coaching:
             </p>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
               {offerings.map((item) => (
                 <li key={item.title} className="glass-card rounded-xl p-5 text-center">
                   <span className="block font-display text-[20px] font-semibold leading-tight text-primary">{item.title}</span>
@@ -426,10 +504,10 @@ function WebinarPage() {
 
           <figure className="m-0 pb-16 text-center">
             <blockquote className="mx-auto max-w-[44ch] font-display text-[22px] italic leading-snug sm:text-[24px]">
-              “Interesting, insightful and validating. I am actually equipped to date in these times as a Gen Xer.”
+              “I never considered the strength and desirability of being a ‘didn't marry’ woman. Lakshmi's course completely transformed my internal story from one of lack to one where I see the integrity of my choices.”
             </blockquote>
             <figcaption className="mt-4 text-[13px] uppercase tracking-[0.1em] text-muted-foreground">
-              — Leah, 56 · September session
+              — KY, 52 · coaching client
             </figcaption>
           </figure>
 
@@ -441,6 +519,7 @@ function WebinarPage() {
             <h2 className="font-display text-[34px] font-bold leading-tight text-primary sm:text-[40px]">
               Gen X Dating Essentials
             </h2>
+            <p className="mt-2 font-display text-[22px] italic text-primary">for women who didn't marry</p>
             <p className="mt-4 text-[16px]">{EVENT_WHEN} · $85 · capped at 25</p>
             <div className="mt-7">
               <SeatButton />
