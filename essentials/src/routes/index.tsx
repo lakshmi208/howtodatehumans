@@ -355,17 +355,6 @@ function WebinarPage() {
             </div>
           </section>
 
-          <section className="-mx-6 bg-foreground px-6 py-14 text-background sm:mx-0 sm:rounded-2xl sm:px-10">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-background/70">why now</p>
-            <h2 className="max-w-[24ch] font-display text-[30px] font-semibold leading-tight sm:text-[36px]">
-              Just as everyone else is opting in, you're opting out.
-            </h2>
-            <div className="mt-6 max-w-[58ch] space-y-4 text-[17px] leading-relaxed text-background/85">
-              <p>Men are re-entering midlife dating in a steady stream, and yet the very women who mirror what so many of them are actually looking for are quietly throwing in the towel. I mean, I get it. But that math disturbed me.</p>
-              <p className="font-display text-[22px] italic leading-snug text-background">You never let pressure make the choice for you. That's why this is your moment.</p>
-            </div>
-          </section>
-
           <section className="py-16">
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="rounded-xl border border-border bg-card/70 p-6">
