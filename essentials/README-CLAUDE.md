@@ -18,6 +18,7 @@ Key files:
 - `src/styles.css` — Tailwind theme (colors, fonts)
 - `src/assets/` — photos, video, logos used on the page
 - `src/components/brand-marks.tsx` — inline SVG wordmarks (NYT, WeWork)
+- `editions/` — saved copies of each version of the page (all Gen X, women who didn't marry). See `editions/README.md` to swap.
 
 ## Local preview
 
@@ -37,5 +38,5 @@ client-side routes are prefixed with it. It's set in `vite.config.ts`
 ## Notes
 
 - Copy on the page is final wording — change only on explicit request.
-- Booking link: https://calendly.com/lakshmi-howtodatehumans/essentials
+- Booking link: changes each session; it's `SEAT_LINK` in `src/routes/index.tsx`.
 - External links open in new tabs; verify they still resolve after edits.
