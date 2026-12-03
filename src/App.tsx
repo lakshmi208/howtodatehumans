@@ -8,6 +8,7 @@ import About from "./pages/About";
 import Events from "./pages/Events";
 import Pilot from "./pages/Pilot";
 import CoachingWomen from "./pages/CoachingWomen";
+import LoveTriviaFundraiser from "./pages/LoveTriviaFundraiser";
 import Coaching from "./pages/Coaching";
 import Speaking from "./pages/Speaking";
 import Admin from "./pages/Admin";
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/coaching" element={<Coaching />} />
           <Route path="/coaching/women" element={<CoachingWomen />} />
           <Route path="/pilot" element={<Pilot />} />
+          <Route path="/love-trivia-fundraiser" element={<LoveTriviaFundraiser />} />
           <Route path="/speaking" element={<Speaking />} />
           <Route path="/admin" element={<Admin />} />
 
