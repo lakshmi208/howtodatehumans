@@ -38,6 +38,21 @@ jobs:
       - name: SPA fallback (copy index.html to 404.html)
         run: cp dist/index.html dist/404.html
 
+      # Without this, visiting /coaching etc. directly is served by 404.html
+      # (page shows, but with HTTP status 404 — bad for Google and link
+      # previews). Write dist/<route>.html for every path in src/App.tsx so
+      # GitHub Pages serves each one with status 200.
+      - name: Write a page for each route (HTTP 200 instead of 404)
+        run: |
+          grep -o 'path="/[^"]*"' src/App.tsx \
+            | sed 's/^path="\///; s/"$//' \
+            | grep -v '^$' \
+            | while read -r route; do
+                mkdir -p "dist/$(dirname "$route")"
+                cp dist/index.html "dist/$route.html"
+                echo "wrote dist/$route.html"
+              done
+
       # /essentials is a separate prerendered page (essentials/ folder) — build
       # it and drop it into the site at dist/essentials.
       - name: Build essentials page
