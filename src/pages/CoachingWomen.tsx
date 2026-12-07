@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import logoHorizontal from "@/assets/logo-horizontal.png";
 
 // 1:1 coaching for Gen X women who didn't marry — story-scroll page.
@@ -20,6 +20,116 @@ const TESTIMONIALS: { quote: string; name: string; detail?: string }[] = [
   { quote: "I once gave $20k to a dating coach. I wish I'd handed it to Lakshmi, because she teaches you actual skills that you'll have for the rest of your life.", name: "AM", detail: "49" },
   { quote: "Even deleting the phrase “never married” from my vocabulary permanently changed something in me.", name: "AT", detail: "51" },
 ];
+
+// "Scaffolding" graphic under the 12-session arc (based on Lakshmi's pilot slide):
+// sessions stack like bricks, Understanding at the base, Refining on top, and a
+// heart appears last. Blocks drop in to the real cadence: two sessions one week,
+// one the next. Colors match the session dots above it.
+const PHASE_COLORS = ["#F3E3DA", "#E8B9A6", "#9A4A3A"]; // Understanding, Building, Refining
+const BLOCK_W = 100, BLOCK_H = 64, GAP = 10, ROW_SHIFT = 55, TOP = 92;
+
+const SESSION_DELAYS = (() => {
+  const delays: number[] = [];
+  let t = 0;
+  for (let week = 0; delays.length < 12; week++) {
+    const inWeek = week % 2 === 0 ? 2 : 1;
+    for (let s = 0; s < inWeek && delays.length < 12; s++) {
+      delays.push(t);
+      t += 0.14;
+    }
+    t += 0.34; // pause between weeks
+  }
+  return delays;
+})();
+const HEART_DELAY = SESSION_DELAYS[11] + 0.6;
+
+const SessionScaffold = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [built, setBuilt] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      setBuilt(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setBuilt(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.45 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const width = 4 * BLOCK_W + 3 * GAP + ROW_SHIFT;
+  const height = TOP + 3 * BLOCK_H + 2 * GAP;
+  const heartX = width / 2;
+
+  return (
+    <div
+      ref={ref}
+      role="img"
+      aria-label="The twelve sessions stacked like building blocks: Understanding at the base, Building in the middle, Refining on top, with an open heart above them. Sessions come two one week, one the next."
+      style={{ width: "100%", maxWidth: "460px", margin: "24px auto 0" }}
+    >
+      <svg aria-hidden="true" viewBox={`0 0 ${width} ${height}`} style={{ display: "block", width: "100%", height: "auto", overflow: "visible" }}>
+        {Array.from({ length: 12 }, (_, i) => {
+          const row = Math.floor(i / 4); // 0 = base
+          const col = i % 4;
+          const x = (row === 1 ? ROW_SHIFT : 0) + col * (BLOCK_W + GAP);
+          const y = TOP + (2 - row) * (BLOCK_H + GAP);
+          const delay = SESSION_DELAYS[i];
+          return (
+            <g
+              key={i}
+              style={{
+                opacity: built ? 1 : 0,
+                transform: built ? "translateY(0)" : "translateY(-28px)",
+                transition: `opacity 0.45s ease ${delay}s, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) ${delay}s`,
+              }}
+            >
+              <rect x={x} y={y} width={BLOCK_W} height={BLOCK_H} fill={PHASE_COLORS[row]} />
+              <text
+                x={x + BLOCK_W / 2}
+                y={y + BLOCK_H / 2}
+                textAnchor="middle"
+                dominantBaseline="central"
+                fontSize="18"
+                fontFamily="'Source Serif 4', Georgia, serif"
+                fill={row === 2 ? "#FAFAF9" : "#1C1917"}
+              >
+                {i + 1}
+              </text>
+            </g>
+          );
+        })}
+        {/* Open heart: an outline that draws itself in once the stack is built */}
+        <path
+          transform={`translate(${heartX - 38.4} 0) scale(3.2)`}
+          d="M12 21s-8-5.3-8-11.2A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 3.8C20 15.7 12 21 12 21z"
+          fill="none"
+          stroke="#9A4A3A"
+          strokeWidth="0.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          pathLength={1}
+          style={{
+            strokeDasharray: "1 1.1",
+            strokeDashoffset: built ? 0 : 1,
+            opacity: built ? 1 : 0,
+            transition: `stroke-dashoffset 1.4s ease-in-out ${HEART_DELAY}s, opacity 0.2s ease ${HEART_DELAY}s`,
+          }}
+        />
+      </svg>
+    </div>
+  );
+};
 
 const CoachingWomen = () => {
   useEffect(() => {
@@ -282,7 +392,8 @@ const CoachingWomen = () => {
         <div style={{display: 'flex', flexDirection: 'column', gap: '6px'}}><span style={{fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '28px', lineHeight: '32px', color: '#1C1917'}}>Building</span><span style={{fontSize: '15px', lineHeight: '22px', color: '#6B645F'}}>Your own plan, not just for meeting people but for connecting with them</span></div>
         <div style={{display: 'flex', flexDirection: 'column', gap: '6px'}}><span style={{fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: '28px', lineHeight: '32px', color: '#1C1917'}}>Refining</span><span style={{fontSize: '15px', lineHeight: '22px', color: '#6B645F'}}>An extended cadence that builds many streams of possibility</span></div>
       </div>
-      <p style={{margin: '0', textAlign: 'center', fontSize: '15px', lineHeight: '22px', color: '#6B645F'}}>About one session a week for three months, with support in between. Your consultation goes into the details.</p>
+      <SessionScaffold />
+      <p style={{margin: '0', textAlign: 'center', fontSize: '15px', lineHeight: '22px', color: '#6B645F'}}>Two sessions one week, one the next, so each one builds momentum on the last.</p>
     </div>
   </section>
 
