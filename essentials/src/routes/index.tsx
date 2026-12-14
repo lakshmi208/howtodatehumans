@@ -17,7 +17,7 @@ import iftfLogo from "@/assets/logos/iftf-official.webp";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Gen X Dating Essentials for Women Who Didn't Marry — Wednesday, December 9, 6–8pm CT" },
+      { title: "Gen X Dating Essentials for Women Who Didn't Marry — Encore: Monday, December 28, 3–5pm CT" },
       { name: "description", content: "A special edition of Gen X Dating Essentials for women who didn't marry. Midlife dating has a script. You're not in it. $85, capped at 25 seats." },
       { property: "og:title", content: "Gen X Dating Essentials: for women who didn't marry" },
       { property: "og:description", content: "A special edition of Gen X Dating Essentials for women who didn't marry. Midlife dating has a script. You're not in it. $85, capped at 25 seats." },
@@ -40,8 +40,8 @@ export const Route = createFileRoute("/")({
 // Between sessions: "Monthly · November dates coming soon" / "November dates soon",
 // label "GET THE NEXT DATE", link https://how-to-date-humans.kit.com/a56234b8a6 (Kit signup).
 // \u00a0 / \u2060 keep "10am–12pm CT" from splitting across lines on phones.
-const EVENT_WHEN = "Wednesday, December 9 · 6\u2060–\u20608pm\u00a0CT";
-const EVENT_WHEN_SHORT = "Dec 9 · 6–8pm CT";
+const EVENT_WHEN = "Monday, December 28 · 3\u2060–\u20605pm\u00a0CT";
+const EVENT_WHEN_SHORT = "Dec 28 · 3–5pm CT";
 const SEAT_LABEL = "RESERVE YOUR SPOT";
 // Gen X Dating Insights newsletter (Kit) — for people not ready to book a session.
 const NEWSLETTER_LINK = "https://how-to-date-humans.kit.com/309ebcb8ed";
@@ -136,14 +136,14 @@ const faq = [
   ["Will I have to talk or share anything?", "No. You don't have to speak, and chat questions can be anonymous."],
   ["What if I can't make it live?", "You must attend live to get a copy of the recording."],
   ["Recording terms", "Your seat includes a personal recording of the session. It stays personal — please don't share, post, or redistribute it, or any session materials."],
-  ["Is this for men or for women?", "This one is just for Gen X women who didn't marry, deliberately. Sessions for all Gen Xers resume after."],
+  ["Is this for men or for women?", "This one is just for Gen X women who didn't marry, deliberately. Gen X Dating Essentials for all Gen X daters returns Wednesday, January 6."],
   ["I was engaged, or in a long relationship. Is this for me?", "Yes. If you didn't marry, this session was built for you."],
 ];
 
 function NewsletterLink({ className = "" }: { className?: string }) {
   return (
     <p className={`text-[14px] text-muted-foreground ${className}`}>
-      Hear about future sessions and get insights by{" "}
+      Gen X Dating Essentials for all Gen X daters returns January 6. Hear about it first and get insights by{" "}
       <a href={NEWSLETTER_LINK} target="_blank" rel="noreferrer" className="font-semibold text-primary underline-offset-4 hover:underline">
         signing up for our newsletter →
       </a>
@@ -234,12 +234,15 @@ function WebinarPage() {
           <section className="reveal py-16">
             <span className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-card/70 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-primary">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
-              Live webinar · Special edition
+              Live webinar · Special edition · Encore
             </span>
             <h1 className="mt-6 font-display text-[46px] font-bold leading-[1.05] tracking-[-0.01em] text-primary sm:text-[60px]">
               Gen X Dating Essentials
               <span className="mt-2 block text-[30px] font-semibold italic leading-tight sm:text-[38px]">for women who didn't marry</span>
             </h1>
+            <p className="mt-5 inline-block rounded-full bg-primary/10 px-4 py-1.5 text-[14px] font-semibold text-primary">
+              Back by popular demand: an encore to close out the year
+            </p>
             <p className="mt-5 max-w-[36ch] font-sans text-[20px] leading-snug text-foreground/85 sm:text-[24px]">
               Ok, you're a Gen X woman who didn't marry. Guess what? Now might actually be the best time for you to date.
             </p>
@@ -311,7 +314,7 @@ function WebinarPage() {
             </h2>
             <div className="mt-6 max-w-[58ch] space-y-4 text-[18px] leading-relaxed">
               <p>Most midlife dating content assumes one path: married, divorced, kids. If you didn't marry, you've been getting advice built for someone else's life.</p>
-              <p>This group gets overlooked, and it's actually one of the groups that can thrive in midlife dating. So this month's session is just for you.</p>
+              <p>This group gets overlooked, and it's actually one of the groups that can thrive in midlife dating. So this session is just for you, and by popular demand, we're running it once more before the year ends.</p>
             </div>
             <div className="mt-8 mb-14 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-border bg-card/40 p-6">
@@ -497,7 +500,7 @@ function WebinarPage() {
             <h2 className="font-display text-[34px] font-bold leading-tight text-primary sm:text-[40px]">
               Gen X Dating Essentials
             </h2>
-            <p className="mt-2 font-display text-[22px] italic text-primary">for women who didn't marry</p>
+            <p className="mt-2 font-display text-[22px] italic text-primary">for women who didn't marry · the encore</p>
             <p className="mt-4 text-[16px]">{EVENT_WHEN} · $85 · capped at 25</p>
             <div className="mt-7">
               <SeatButton />
