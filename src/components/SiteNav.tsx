@@ -5,16 +5,15 @@ import logoHorizontal from '@/assets/logo-horizontal.png';
 
 const navItems = [
   { label: 'Home', href: '/', activePath: '/' },
-  { label: 'Newsletter', href: '/#newsletter', activePath: '/#newsletter' },
   { label: 'The Project', href: '/events', activePath: '/events' },
   { label: 'About', href: '/about', activePath: '/about' },
-  // Lives outside this app (separate page built from essentials/), so it needs a full page load.
-  { label: 'Webinar', href: '/essentials/', activePath: '/essentials/', external: true },
 ];
 
+// Field Guide lives at /genx_fieldguide/ as a standalone HTML page in public/,
+// not a React route, so this must be an <a> (full page load), not a <Link>.
 const ctaItem = {
-  label: 'Work with me',
-  href: '/coaching',
+  label: 'Gen X Dating Field Guide',
+  href: '/genx_fieldguide/',
 };
 
 const SiteNav = () => {
@@ -47,12 +46,12 @@ const SiteNav = () => {
               </Link>
             )
           )}
-          <Link
-            to={ctaItem.href}
+          <a
+            href={ctaItem.href}
             className="bg-[hsl(var(--coral))] text-[hsl(var(--ink-foreground))] px-5 py-2 rounded-full text-sm font-semibold uppercase tracking-wide hover:opacity-90 transition-opacity"
           >
             {ctaItem.label}
-          </Link>
+          </a>
         </div>
 
         <button
@@ -87,13 +86,13 @@ const SiteNav = () => {
               </Link>
             )
           )}
-          <Link
-            to={ctaItem.href}
+          <a
+            href={ctaItem.href}
             onClick={() => setMobileOpen(false)}
             className="block text-center bg-[hsl(var(--coral))] text-[hsl(var(--ink-foreground))] px-5 py-2 rounded-full text-sm font-semibold uppercase tracking-wide hover:opacity-90 transition-opacity"
           >
             {ctaItem.label}
-          </Link>
+          </a>
         </div>
       )}
     </nav>

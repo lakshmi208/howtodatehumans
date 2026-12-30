@@ -51,7 +51,6 @@ const paths = [
     imageClass: 'w-full h-auto scale-[1.12] mix-blend-multiply',
     next: { label: 'Up next: Dec 28', detail: 'Gen X Dating Essentials · for women who didn\'t marry (encore)', href: '/essentials/', external: true },
     more: [
-      { label: 'Coaching', href: '/coaching' },
       { label: 'Gen X newsletter', href: 'https://how-to-date-humans.kit.com/309ebcb8ed' },
     ],
   },
@@ -62,7 +61,7 @@ const paths = [
     image: chicagoHeartsFlag,
     alt: 'The Chicago flag with its stars redrawn as hearts, filling in from outline to solid',
     imageClass: 'w-full h-auto scale-[1.12] mix-blend-multiply',
-    next: { label: 'Up next: Nov 11', detail: 'LOVE Trivia · Working From, Fulton Market', href: 'https://luma.com/13rvh2i8', external: true },
+    next: { label: 'Up next: Jan 28', detail: 'How to Date Humans Love Trivia' },
     more: [{ label: 'Events', href: '/events' }],
   },
 ];
@@ -106,16 +105,20 @@ const Index = () => {
               <p className="text-base text-foreground/80 leading-relaxed mb-5">{path.body}</p>
               <div className="mt-auto">
                 <p className="text-sm text-foreground/70 mb-3">{path.next.detail}</p>
-                {path.next.external ? (
-                  <a
-                    href={path.next.href}
-                    {...(path.next.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="btn-pill"
-                  >
-                    {path.next.label}
-                  </a>
+                {path.next.href ? (
+                  path.next.external ? (
+                    <a
+                      href={path.next.href}
+                      {...(path.next.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="btn-pill"
+                    >
+                      {path.next.label}
+                    </a>
+                  ) : (
+                    <Link to={path.next.href} className="btn-pill">{path.next.label}</Link>
+                  )
                 ) : (
-                  <Link to={path.next.href} className="btn-pill">{path.next.label}</Link>
+                  <p className="font-display text-lg md:text-xl leading-tight">{path.next.label}</p>
                 )}
               </div>
               <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
@@ -164,33 +167,6 @@ const Index = () => {
           </p>
         </div>
         <PressCarousel />
-      </section>
-
-      {/* Coaching tile */}
-      <section className="border-t border-border max-w-4xl mx-auto px-6 py-12 md:py-16">
-        <a
-          href="https://calendly.com/lakshmi-howtodatehumans/30min"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group block border border-border bg-background hover:border-foreground/40 transition-colors p-7 md:p-8"
-        >
-          <p className="eyebrow mb-3" style={eyebrowCoral}>
-            1:1 Coaching
-          </p>
-          <h2 className="font-display text-2xl md:text-3xl leading-tight mb-4">
-            Custom coaching for Gen X daters.
-          </h2>
-          <p className="text-base text-foreground/80 leading-relaxed mb-6">
-            &ldquo;Get back out there.&rdquo; &ldquo;You know what you want
-            now.&rdquo; The advice hasn&rsquo;t kept up. Dating as a Gen X-er
-            is a bridge experience unlike any other. I&rsquo;ve spent years
-            studying and interviewing this group — and built a one-of-a-kind
-            map for how to navigate it.
-          </p>
-          <span className="text-sm font-medium group-hover:translate-x-1 transition-transform inline-block">
-            See if this fits →
-          </span>
-        </a>
       </section>
 
       {/* Proof — coaching client quotes */}
